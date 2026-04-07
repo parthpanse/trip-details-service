@@ -1,0 +1,25 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: "route-info-service"
+  description: "Route Details Microservice - ClickBus"
+  tags:
+    - java
+    - maven
+    - spring
+  annotations:
+    github.com/project-slug: RocketBus/route-info-service
+    backstage.io/techdocs-ref: dir:.
+    sonarqube.org/project-key: route-info-service
+    backstage.io/kubernetes-id: route-info-service
+spec:
+  type: service
+  lifecycle: production
+  owner: busca
+  system: Phoenix
+  dependsOn:
+    - module:orionbus-platform-places-microservices
+    - module:orionbus-platform-journeys-microservices
+    - module:orionbus-platform-gds
+  providesApis:
+    - module:orionbus-platform-bff

@@ -1,0 +1,57 @@
+language: java
+podAnnotations:
+  oneagent.dynatrace.com/technologies: "java,apache"
+  oneagent.dynatrace.com/flavor: "musl"
+  oneagent.dynatrace.com/inject: "true"
+  ad.datadoghq.com/route-info-service.logs: |-
+    [{
+      "source": "orionbus-service"
+    }]
+image:
+  repository: 987654321098.dkr.ecr.us-west-2.amazonaws.com/route-info-service
+port:
+  name: http
+  number: 8087
+  protocol: TCP
+resources:
+  enabled: true
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  inbounds:
+    cpu: 100m
+    memory: 384Mi
+startupProbe:
+  enabled: true
+  initialDelaySeconds: 60
+  periodSeconds: 10
+  failureThreshold: 30
+  httpGet:
+    path: /api/v1/healthcheck/health
+    port: http
+prodnessProbe:
+  enabled: true
+  initialDelaySeconds: 1
+  timeoutSeconds: 1
+  periodSeconds: 5
+  successThreshold: 1
+  failureThreshold: 6
+  httpGet:
+    path: /api/v1/healthcheck/health/prodness
+    port: http
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 1
+  timeoutSeconds: 1
+  periodSeconds: 5
+  successThreshold: 1
+  failureThreshold: 3
+  httpGet:
+    path: /api/v1/healthcheck/health/readiness
+    port: http
+envVars:
+  SPRING_MAIN_BANNER_MODE: "off"
+  APP_LOG_LEVEL: INFO
+global:
+  image:
+    tag: 0.2.1

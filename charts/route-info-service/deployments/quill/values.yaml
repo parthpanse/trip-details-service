@@ -1,0 +1,64 @@
+deploymentAnnotations:
+  configs.sedai.io/default_repo_path: "RocketBus/route-info-service"
+  configs.sedai.io/variables_file_path: "charts/route-info-service/deployments/quill/values.yaml"
+  configs.sedai.io/container.route-info-service.cpu_inbound: "route-info-service.resources.inbounds.cpu"
+  configs.sedai.io/container.route-info-service.cpu_limit: "route-info-service.resources.limits.cpu"
+  configs.sedai.io/container.route-info-service.memory_inbound: "route-info-service.resources.inbounds.memory"
+  configs.sedai.io/container.route-info-service.memory_limit: "route-info-service.resources.limits.memory"
+
+envFrom:
+  - secretRef:
+      name: quill-route-info-service-keys
+
+serviceAccount:
+  create: true
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::302987654321:role/routeInfoService
+
+envVars:
+  ENVIRONMENT: dev
+  LOG_ENV: dev
+  ROUTES_HOST: https://journeys-quill.sandbox.orionbus.net
+  ROUTES_DETAILS_RESOURCE: /api/v4/journeys/{uuid}
+  ROUTES_UPDATE_RESOURCE: /api/v4/journeys/{uuid}/schedule
+  J3_CLIENT_BASE_URL: https://apieval.novastargo.com.br
+  J3_CLIENT_RESOURCE_BASE: /xml/int4.pl
+  J3_CLIENT_CONNECTION_TIMEOUT: 1000
+  J3_CLIENT_READ_TIMEOUT: 160000
+  J3_WHITELABEL_BASE_URL: https://apieval.novastargo.com.br
+  J3_WHITELABEL_RESOURCE_BASE: /novavendas/int4.pl
+  J3_WHITELABEL_CONNECTION_TIMEOUT: 1000
+  J3_WHITELABEL_READ_TIMEOUT: 60000
+  J3_GUANABARA_BASE_URL: https://apieval.novastargo.com.br
+  J3_GUANABARA_RESOURCE_BASE: /novavendas/int4.pl
+  J3_GUANABARA_CONNECTION_TIMEOUT: 1000
+  J3_GUANABARA_READ_TIMEOUT: 40000
+  REDIS_HOST: cache-cluster-quill.orionbus.net
+  REDIS_CLUSTER_ENABLED: true
+  TRACING_MANAGER_DEFAULT_VALUE_PREFIX: ROUTE-DETAILS-SERVICE
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_INCOMING_REQUEST: INFO
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_INCOMING_RESPONSE: INFO
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_OUTGOING_REQUEST: OFF
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_OUTGOING_RESPONSE: OFF
+  AWS_REGION: us-east-1
+  SNS_SEATSCREENSHOT_EVENTSTREAM_NOTIFICATION_TOPIC: arn:aws:sns:us-west-2:771234567890:aws_sns_berth_snapshot_sandbox
+  SNS_ITINERARYSCREENSHOT_EVENTSTREAM_NOTIFICATION_TOPIC: arn:aws:sns:us-west-2:771234567890:aws_sns_schedule_snapshot_sandbox
+
+
+ingress:
+  enabled: true
+  className: "nginx"
+  external: false
+  hosts:
+    - route-info-service-quill.sandbox.orionbus.net
+  paths:
+    - path: /
+      pathType: ImplementationSpecific
+  tls:
+    - secretName: quill-route-info-service-tls
+      hosts:
+        - route-info-service-quill.sandbox.orionbus.net
+
+datadog:
+  enabled: true
+  env: quill

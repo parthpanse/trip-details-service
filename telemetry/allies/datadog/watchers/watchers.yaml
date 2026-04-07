@@ -1,0 +1,51 @@
+global:
+  parameters:
+    extra_args:
+      framework: "express"
+    tags:
+      - "team:busca"
+      - "tribe:marketplace"
+      - "journey:search"
+watchers:
+  - template: "inbound-count"
+    parameters:
+      options:
+        thresholds:
+          critical: 500
+          warning: 1000
+      priority: 3
+  - template: "outbound-time"
+    parameters:
+      options:
+        thresholds:
+          critical: 20
+          warning: 10
+      priority: 3
+  - template: "failure-rate"
+    parameters:
+      options:
+        thresholds:
+          critical: 5
+          warning: 3
+      priority: 3
+  - template: "http-2xx"
+    parameters:
+      options:
+        thresholds:
+          critical: 30
+          warning: 60
+      priority: 3
+  - template: "http-4xx"
+    parameters:
+      options:
+        thresholds:
+          critical: 10
+          warning: 8
+      priority: 3
+  - template: "http-5xx"
+    parameters:
+      options:
+        thresholds:
+          critical: 10
+          warning: 8
+      priority: 3

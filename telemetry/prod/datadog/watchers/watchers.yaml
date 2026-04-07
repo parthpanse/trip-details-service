@@ -1,0 +1,242 @@
+global:
+  parameters:
+    extra_args:
+      framework: "servlet"
+    tags:
+      - "team:busca"
+      - "tribe:marketplace"
+      - "journey:search"
+watchers:
+  - template: "no-logs"
+    parameters:
+      priority: 3
+  - template: "inbound-count"
+    parameters:
+      options:
+        thresholds:
+          critical: 1000
+          warning: 3000
+      priority: 1
+  - template: "outbound-time"
+    parameters:
+      options:
+        thresholds:
+          critical: 5
+          warning: 3
+      priority: 2
+  - template: "failure-rate"
+    parameters:
+      options:
+        thresholds:
+          critical: 5
+          warning: 3
+      priority: 1
+  - template: "http-2xx"
+    parameters:
+      options:
+        thresholds:
+          critical: 30
+          warning: 60
+      priority: 2
+  - template: "http-4xx"
+    parameters:
+      options:
+        thresholds:
+          critical: 10
+          warning: 8
+      priority: 2
+  - template: "http-5xx"
+    parameters:
+      options:
+        thresholds:
+          critical: 10
+          warning: 8
+      priority: 1
+  - template: "memory-high"
+    parameters:
+      tags:
+        - "has_runbook:true"
+      options:
+        thresholds:
+          critical: 80
+          warning: 70
+      priority: 1
+  - template: "custom-logs"
+    parameters:
+      name: "[ route-info-service ] Erro de Serviço Não Existe"
+      message: "@slack-search-alerts"
+      query: "logs(\"service:route-info-service status:error \\\"SERVICO NAO EXISTE\\\" env:prod\").index(\"*\").rollup(\"count\").last(\"10m\") >= 50"
+      options:
+        thresholds:
+          critical: 1200
+          warning: 700
+      priority: 2
+  - template: "custom-metric"
+    parameters:
+      name: "[ route-info-service ] Pods Cpu Consumption"
+      message: "@slack-search-alerts CPU consumption for pod {{pod_name.name}} has been high for the last five minutes."
+      query: "avg(last_5m):((default_zero(sum:kubernetes.cpu.usage.total{env:prod, service:route-info-service} by {pod_name}.fill(zero)) / 1000000000) / default_zero(sum:kubernetes.cpu.limits{env:prod, service:route-info-service} by {pod_name}.fill(zero))) * 100 > 80"
+      options:
+        thresholds:
+          critical: 80
+        group_retention_duration: "1h"
+      priority: 5
+  - template: "custom-metric"
+    parameters:
+      name: "[ route-info-service ] Pods Memory Consumption"
+      message: "@slack-search-alerts Memory consumption for pod {{pod_name.name}} has been high for the last five minutes."
+      query: "avg(last_5m):(default_zero(sum:kubernetes.memory.usage{env:prod, service:route-info-service} by {pod_name}.fill(zero)) / default_zero(sum:kubernetes.memory.limits{env:prod, service:route-info-service} by {pod_name}.fill(zero))) * 100 > 80"
+      options:
+        thresholds:
+          critical: 80
+        group_retention_duration: "1h"
+      priority: 5
+  - template: "custom-metric"
+    parameters:
+      name: "[ route-info-service ] Pods are CrashloopBackOff"
+      message: "@slack-search-alerts Pod {{pod_name.name}} is in CrashloopBackOff."
+      query: "max(last_10m):default_zero(max:kubernetes_state.container.status_report.count.waiting{env:prod, reason:crashloopbackoff, service:route-info-service} by {pod_name}) >= 1"
+      options:
+        thresholds:
+          critical: 1
+        group_retention_duration: "1h"
+      priority: 5
+  - template: "custom-metric"
+    parameters:
+      name: "[ route-info-service ] Pods are Pending"
+      message: "@slack-search-alerts Pod {{pod_name.name}} has been pending for the last five minutes."
+      query: "change(sum(last_5m),last_5m):exclude_null(sum:kubernetes_state.pod.status_phase{env:prod, pod_phase:pending, service:route-info-service} by {pod_name}) > 5"
+      options:
+        thresholds:
+          critical: 5
+          warning: 3
+        group_retention_duration: "1h"
+      priority: 5
+  - template: "custom-metric"
+    parameters:
+      name: "[ route-info-service ] Redis - High CPU utilization"
+      message: "@slack-search-alerts High CPU utilization on node: {{name.name}}"
+      query: "avg(last_5m):max:aws.elasticache.cpuutilization{environment:prod, name:cluster-route-info-prod*} by {name} > 10"
+      options:
+        thresholds:
+          critical: 10
+          warning: 5
+        on_missing_data: "show_no_data"
+        new_group_delay: 900
+        group_retention_duration: "1h"
+        require_full_window: true
+      priority: 3
+  - template: "custom-metric"
+    parameters:
+      name: "[ route-info-service ] Redis - High Memory utilization"
+      message: |-
+        ## Runbook – Incidentes de Capacidade e Recursos
+
+        ### 1️⃣ Confirmar se é incidente real
+
+        - [ ] Alerta ativo há mais de 5 minutos?
+        - [ ] Gráfico mostra consumo alto contínuo (não é apenas pico)?
+        - [ ] Mais de um recurso afetado?
+              → Clique em 'Alert'
+              → Ajuste 'Groups per page' para 25
+              → Verifique se há vários pods/instâncias
+        - [ ] O problema está em Produção?
+
+        ➡️ Se 2 ou mais respostas forem SIM, trate como incidente.
+
+        ---
+        ## 2️⃣ Identificação rápida por monitor
+
+        ### 🔹 Memory High / Pods Memory / Estouro
+        - [ ] Uso acima de 80% por mais de 10 min?
+        - [ ] Reinício de pod?
+        ➡️ Incidente se >90% sustentado ou houver erro.
+
+        ### 🔹 JVM Memory
+        - [ ] Uso acima de 85% constante?
+        ➡️ Incidente se >90% ou aplicação reiniciar.
+
+        ### 🔹 CPU (Pods / RDS / Oracle)
+        - [ ] CPU acima de 80% por mais de 10 min?
+        ➡️ Incidente se >90% sustentado ou impacto visível.
+
+        ### 🔹 Redis Memory
+        - [ ] Uso acima de 75%?
+        ➡️ Incidente se >85% e continuar subindo.
+
+        ### 🔹 Network errors
+        - [ ] Erros constantes no gráfico?
+        ➡️ Incidente se houver falha entre serviços ou erro ao cliente.
+
+        ### 🔹 No Pods
+        - [ ] Serviço com 0 pods?
+        ➡️ Produção = incidente imediato.
+
+        ### 🔹 Green Cluster Failed
+        - [ ] Nodes indisponíveis?
+        ➡️ Incidente se afetar mais de um serviço.
+
+        ### 🔹 DMS Free Memory
+        - [ ] Memória livre abaixo de 20%?
+        ➡️ Incidente se continuar caindo ou parar replicação.
+
+        ### 🔹 EMR Idle
+        - [ ] Cluster parado sem uso?
+        ➡️ Não é incidente técnico (validar custo).
+
+        ---
+        ## 3️⃣ Confirmado incidente – Ação imediata
+
+        - [ ] Anotar horário de início
+        - [ ] Tirar print do gráfico
+        - [ ] Identificar recurso afetado
+        - [ ] Verificar se há impacto ao cliente
+
+        ---
+        ## 4️⃣ Comunicação e Escalonamento
+
+        📢 Enviar no Slack:
+
+        "🚨 Incidente de Capacidade
+        Recurso: [nome]
+        Monitor: [tipo]
+        Ambiente: [prod/canary]
+        Consumo: [valor atual]
+        Início: [horário]
+        Impacto: [sim/não]"
+
+        - [ ] Acionar time de SRE no canal #pe-on-call
+        - [ ] Acionar time responsável (Infra / Banco / Data / Cache), se aplicável
+        - [ ] Abrir ocorrência no RIO (se houver impacto ou risco)
+
+        📘 Documentação RIO:
+        https://nexusgo.atlassian.net/wiki/x/AQAg3
+
+        ⚠️ Se estiver >90% sustentado e em Produção → comunicar imediatamente no #pe-on-call.
+
+        @slack-search-alerts
+      tags:
+        - "has_runbook:true"
+      query: "avg(last_5m):max:aws.elasticache.database_memory_usage_percentage{environment:prod, name:cluster-route-info-prod*} by {name} > 85"
+      options:
+        thresholds:
+          critical: 85
+          warning: 75
+        on_missing_data: "show_no_data"
+        new_group_delay: 900
+        group_retention_duration: "1h"
+        require_full_window: true
+      priority: 3
+  - template: "custom-metric"
+    parameters:
+      name: "[ route-info-service ] Redis - High number of connections"
+      message: "@slack-search-alerts High number of connections on node: {{name.name}}"
+      query: "avg(last_5m):max:aws.elasticache.curr_connections{environment:prod, name:cluster-route-info-prod*} by {name} > 150"
+      options:
+        thresholds:
+          critical: 150
+        on_missing_data: "show_no_data"
+        new_group_delay: 900
+        group_retention_duration: "1h"
+        require_full_window: true
+      priority: 5

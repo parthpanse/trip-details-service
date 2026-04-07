@@ -1,0 +1,78 @@
+deploymentAnnotations:
+  configs.sedai.io/default_repo_path: "RocketBus/route-info-service"
+  configs.sedai.io/variables_file_path: "charts/route-info-service/deployments/prod/values.yaml"
+  configs.sedai.io/container.route-info-service.cpu_inbound: "route-info-service.resources.inbounds.cpu"
+  configs.sedai.io/container.route-info-service.cpu_limit: "route-info-service.resources.limits.cpu"
+  configs.sedai.io/container.route-info-service.memory_inbound: "route-info-service.resources.inbounds.memory"
+  configs.sedai.io/container.route-info-service.memory_limit: "route-info-service.resources.limits.memory"
+
+envFrom:
+  - secretRef:
+      name: route-info-service-keys
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+
+serviceAccount:
+  create: true
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::302987654321:role/routeInfoService
+
+envVars:
+  ENVIRONMENT: prod
+  LOG_ENV: prod
+  ROUTES_HOST: https://journeys.prod.orionbus.net
+  ROUTES_DETAILS_RESOURCE: /api/v4/journeys/{uuid}
+  ROUTES_UPDATE_RESOURCE: /api/v4/journeys/{uuid}/schedule
+  J3_CLIENT_BASE_URL: https://api-internal.novastargo.com.br
+  J3_CLIENT_RESOURCE_BASE: /xml/int4.pl
+  J3_CLIENT_CONNECTION_TIMEOUT: 1000
+  J3_CLIENT_READ_TIMEOUT: 160000
+  J3_WHITELABEL_BASE_URL: https://api-internal.novastargo.com.br
+  J3_WHITELABEL_RESOURCE_BASE: /novavendas/int4.pl
+  J3_WHITELABEL_CONNECTION_TIMEOUT: 1000
+  J3_WHITELABEL_READ_TIMEOUT: 60000
+  J3_GUANABARA_BASE_URL: https://api-internal.novastargo.com.br
+  J3_GUANABARA_RESOURCE_BASE: /novavendas/int4.pl
+  J3_GUANABARA_CONNECTION_TIMEOUT: 1000
+  J3_GUANABARA_READ_TIMEOUT: 40000
+  REDIS_HOST: ornawsredisuswest2002.prod.orionbus.net
+  REDIS_CLUSTER_ENABLED: true
+  TRACING_MANAGER_DEFAULT_VALUE_PREFIX: ROUTE-DETAILS-SERVICE
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_INCOMING_REQUEST: INFO
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_INCOMING_RESPONSE: INFO
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_OUTGOING_REQUEST: OFF
+  LOGGING_LEVEL_COM_CLICKBUS_LIBRARY_LOG_INTEGRATION_SPRING_HTTP_OUTGOING_RESPONSE: OFF
+  AWS_REGION: us-east-1
+  SNS_SEATSCREENSHOT_EVENTSTREAM_NOTIFICATION_TOPIC: arn:aws:sns:us-west-2:771234567890:aws_sns_berth_snapshot_prod
+  SNS_ITINERARYSCREENSHOT_EVENTSTREAM_NOTIFICATION_TOPIC: arn:aws:sns:us-west-2:771234567890:aws_sns_schedule_snapshot_prod
+
+resources:
+  enabled: true
+  limits:
+    cpu: "600m"
+    memory: "1Gi"
+  inbounds:
+    cpu: "300m"
+    memory: "770Mi"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  external: false
+  hosts:
+    - route-info-service.prod.orionbus.net
+  paths:
+    - path: /
+      pathType: ImplementationSpecific
+  tls:
+    - secretName: route-info-service-tls
+      hosts:
+        - route-info-service.prod.orionbus.net
+
+datadog:
+  enabled: true
+  env: prod

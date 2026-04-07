@@ -1,0 +1,51 @@
+{
+  "uuid": string,
+  "remote_route_id": string,
+  "origin_place_id": number,
+  "destination_place_id": number,
+  "available_seats": number,
+  "price": number,
+  "departure_date_time": date,
+  "arrival_date_time": date,
+  "is_active": bool,
+  "route_type": string,
+  "route_leg": number,
+  "service_class_id": number,
+  "booking_engine_id": number,
+  "travel_company": {
+    "id": number
+    "name": string,
+    "logo": string,
+    "remoteCode": string,
+    "validations": {
+      "uniquePassengerNameAndDocument": bool
+    },
+    "travel_company_mapping": [
+      {
+        "bookingEngineId": number
+        "remoteCode": string
+      }
+    ],
+    "travel_company_metadata": [
+      {
+        "field": string
+        "value": string
+      }
+    ],
+    "travel_company_client_application": [
+      {
+        "client_application_id": number
+      }
+    ]
+  },
+  "booking_engine": {
+    "id": number,
+    "name": string,
+    "active": bool,
+    "service_name": string
+  },
+  "low_fare": {
+    "is_active": bool,
+    "available_seats": number
+  }
+}

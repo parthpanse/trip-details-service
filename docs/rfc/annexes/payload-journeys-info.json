@@ -1,0 +1,488 @@
+{
+  "uuid": string,
+  "currency": string,
+  "price": {
+    "default": double
+  },
+  "referencePrice": {
+    "default": double
+  },
+  "originalPrice": {
+    "default": double
+  },
+  "map": [
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    },
+    {
+      "label": string,
+      "available": bool,
+      "position": {
+        "x": number,
+        "y": number,
+        "z": number
+      }
+    }
+  ],
+  "travelCompany": {
+    "id": number,
+    "name": string,
+    "logo": string,
+    "remoteCode": string,
+    "validations": {
+      "uniquePassengerNameAndDocument": bool
+    }
+  },
+  "busName": string,
+  "departure": {
+    "placeName": string,
+    "place": {
+      "id": number,
+      "name": string,
+      "slug": string,
+      "city": string,
+      "state": string,
+      "country": string,
+      "terminal": string
+    },
+    "dateTime": date,
+    "time": time,
+    "schedule": {
+      "date": date,
+      "time": time,
+      "timezone": string
+    }
+  },
+  "arrival": {
+    "placeName": string,
+    "place": {
+      "id": number,
+      "name": string,
+      "slug": string,
+      "city": string,
+      "state": string,
+      "country": string,
+      "terminal": string
+    },
+    "dateTime": date,
+    "time": time,
+    "schedule": {
+      "date": date,
+      "time": time,
+      "timezone": string
+    }
+  },
+  "from": string,
+  "to": string,
+  "metadata": {},
+  "availableSeats": number,
+  "bus": {
+    "id": number,
+    "name": string
+  },
+  "type": string,
+  "lowFareAvailableSeats": number,
+  "lowFare": bool
+}
